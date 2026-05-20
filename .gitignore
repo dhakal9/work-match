@@ -1,0 +1,47 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Env / Secrets
+.env
+.env.local
+.env.*.local
+.env.production
+!.env.example
+
+# Go
+services/*/bin/
+services/*/tmp/
+vendor/
+
+# Node
+node_modules/
+apps/web/.next/
+apps/web/out/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+ai/*/venv/
+ai/*/.venv/
+.pytest_cache/
+.mypy_cache/
+
+# Docker
+.dockerignore
+
+# Terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfvars
+!infra/terraform/*.tfvars.example
+
+# Logs
+*.log
+coverage.out

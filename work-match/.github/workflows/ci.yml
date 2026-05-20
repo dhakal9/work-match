@@ -1,0 +1,144 @@
+name: CI — Lint, Test, Build
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  lint-go:
+    name: Go Lint
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [auth, users, jobs, notifications, chat, payments]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.22' }
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v4
+        with:
+          version: v1.59
+          working-directory: services/${{ matrix.service }}
+          args: --timeout=5m
+
+  lint-web:
+    name: Web Lint & Type-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install deps
+        working-directory: apps/web
+        run: npm install
+      - name: Type-check
+        working-directory: apps/web
+        run: npx tsc --noEmit
+      - name: ESLint
+        working-directory: apps/web
+        run: npx eslint . --ext .ts,.tsx --max-warnings 0
+
+  lint-python:
+    name: Python Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install ruff
+      - run: ruff check ai/
+
+  test-go:
+    name: Go Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: workmatch_test
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 5
+      redis:
+        image: redis:7.2-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.22' }
+      - name: Apply schema
+        run: psql postgres://test:test@localhost:5432/workmatch_test -f scripts/schema.sql
+      - name: Run tests
+        run: |
+          for svc in auth users jobs notifications chat payments; do
+            echo "Testing services/$svc"
+            cd services/$svc
+            go test ./... -race -coverprofile=coverage.out 2>&1
+            cd ../..
+          done
+        env:
+          DATABASE_URL: postgres://test:test@localhost:5432/workmatch_test?sslmode=disable
+          REDIS_URL: redis://localhost:6379/0
+          JWT_SECRET: test_secret_key_minimum_32_characters_long
+
+  test-python:
+    name: Python Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install resume parser deps
+        run: pip install -r ai/resume_parser/requirements.txt
+      - name: Run tests
+        run: python -m pytest ai/ -v --tb=short --ignore=ai/embedding --ignore=ai/match_engine
+
+  build-images:
+    name: Build Docker Images
+    runs-on: ubuntu-latest
+    needs: [lint-go, lint-web, test-go]
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+    strategy:
+      matrix:
+        include:
+          - service: auth
+            context: services/auth
+          - service: users
+            context: services/users
+          - service: jobs
+            context: services/jobs
+          - service: notifications
+            context: services/notifications
+          - service: chat
+            context: services/chat
+          - service: payments
+            context: services/payments
+          - service: web
+            context: apps/web
+          - service: resume-parser
+            context: ai/resume_parser
+          - service: embedding
+            context: ai/embedding
+          - service: match-engine
+            context: ai/match_engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v5
+        with:
+          context: ${{ matrix.context }}
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: BUILD_SHA=${{ github.sha }}

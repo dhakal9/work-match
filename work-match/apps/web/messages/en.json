@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "jobs": "Find Jobs",
+    "login": "Log in",
+    "register": "Sign up free",
+    "logout": "Log out",
+    "profile": "Profile",
+    "dashboard": "Dashboard"
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to your account",
+      "email": "Email address",
+      "password": "Password",
+      "totp": "Authenticator code (TOTP)",
+      "forgot": "Forgot password?",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "no_account": "Don't have an account?",
+      "register": "Sign up"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "Start for free",
+      "role_seeker": "Job Seeker",
+      "role_recruiter": "Recruiter",
+      "email": "Email address",
+      "password": "Password (10+ characters)",
+      "confirm_password": "Confirm password",
+      "locale": "Display language",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "already_have_account": "Already have an account?",
+      "login": "Sign in",
+      "success_title": "Check your email",
+      "success_body": "We sent a verification link to"
+    }
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "Invalid email or password",
+    "EMAIL_EXISTS": "An account with this email already exists",
+    "TOTP_REQUIRED": "Two-factor authentication code required",
+    "INVALID_TOTP": "Invalid authentication code",
+    "ACCOUNT_SUSPENDED": "Your account has been suspended. Please contact support.",
+    "NETWORK_ERROR": "Network error — please try again",
+    "INTERNAL_ERROR": "Server error — please try again"
+  },
+  "seeker": {
+    "dashboard": {
+      "title": "My Dashboard",
+      "recommendations": "Recommended Jobs",
+      "applications": "My Applications",
+      "profile_complete": "Profile Completeness"
+    }
+  },
+  "recruiter": {
+    "dashboard": {
+      "title": "Recruiter Dashboard",
+      "active_jobs": "Active Listings",
+      "new_applications": "New Applications",
+      "shortlisted": "AI Shortlisted",
+      "avg_match": "Avg Match Score"
+    }
+  },
+  "jobs": {
+    "search_placeholder": "Search by role, skill, or company",
+    "salary_range": "Salary range",
+    "location": "Location",
+    "visa_sponsorship": "Visa sponsorship",
+    "remote": "Remote OK",
+    "apply": "Apply now",
+    "applied": "Applied",
+    "match_score": "Match score"
+  }
+}

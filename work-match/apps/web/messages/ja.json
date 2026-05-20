@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "jobs": "求人を探す",
+    "login": "ログイン",
+    "register": "無料登録",
+    "logout": "ログアウト",
+    "profile": "プロフィール",
+    "dashboard": "ダッシュボード"
+  },
+  "auth": {
+    "login": {
+      "title": "ログイン",
+      "subtitle": "アカウントにサインインしてください",
+      "email": "メールアドレス",
+      "password": "パスワード",
+      "totp": "認証コード (TOTP)",
+      "forgot": "パスワードを忘れた方",
+      "submit": "ログイン",
+      "submitting": "ログイン中...",
+      "no_account": "アカウントをお持ちでない方は",
+      "register": "新規登録"
+    },
+    "register": {
+      "title": "アカウント作成",
+      "subtitle": "無料で始めましょう",
+      "role_seeker": "求職者",
+      "role_recruiter": "採用担当者",
+      "email": "メールアドレス",
+      "password": "パスワード（10文字以上）",
+      "confirm_password": "パスワード（確認）",
+      "locale": "表示言語",
+      "submit": "無料で登録する",
+      "submitting": "登録中...",
+      "terms": "利用規約",
+      "privacy": "プライバシーポリシー",
+      "already_have_account": "すでにアカウントをお持ちの方は",
+      "login": "ログイン",
+      "success_title": "確認メールを送信しました",
+      "success_body": "にメールを送信しました。リンクをクリックしてアカウントを有効化してください。"
+    }
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "メールアドレスまたはパスワードが正しくありません",
+    "EMAIL_EXISTS": "このメールアドレスはすでに登録されています",
+    "TOTP_REQUIRED": "二段階認証コードが必要です",
+    "INVALID_TOTP": "認証コードが正しくありません",
+    "ACCOUNT_SUSPENDED": "アカウントが停止されています。サポートにお問い合わせください",
+    "NETWORK_ERROR": "ネットワークエラーが発生しました。再度お試しください",
+    "INTERNAL_ERROR": "サーバーエラーが発生しました"
+  },
+  "seeker": {
+    "dashboard": {
+      "title": "マイページ",
+      "recommendations": "おすすめ求人",
+      "applications": "応募状況",
+      "profile_complete": "プロフィール完成度"
+    }
+  },
+  "recruiter": {
+    "dashboard": {
+      "title": "採用担当者ダッシュボード",
+      "active_jobs": "公開中の求人",
+      "new_applications": "新着応募",
+      "shortlisted": "AIショートリスト",
+      "avg_match": "平均マッチスコア"
+    }
+  },
+  "jobs": {
+    "search_placeholder": "職種・スキル・会社名で検索",
+    "salary_range": "年収レンジ",
+    "location": "勤務地",
+    "visa_sponsorship": "ビザサポートあり",
+    "remote": "リモート可",
+    "apply": "応募する",
+    "applied": "応募済み",
+    "match_score": "マッチスコア"
+  }
+}

@@ -1,0 +1,4 @@
+# go.sum is generated automatically by `go mod tidy`
+# Run inside this service directory:
+#   go mod tidy
+# This will download dependencies and generate the real go.sum file.
